@@ -1,0 +1,6 @@
+{
+  "name": "JournalChop",
+  "description": "Split Chinese academic journal PDFs into individual articles with TOC extraction, continuation page detection, and lossless ZIP export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

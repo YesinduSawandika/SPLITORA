@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif-sc: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F3F6FB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EBF2FC;
+  --color-ink: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+  --color-rule: #D6E1F0;
+  --color-rule-strong: #B8CBE3;
+  --color-accent: #1D4ED8;
+  --color-accent-hover: #1E40AF;
+  --color-accent-soft: #E0ECFF;
+  --color-accent-sky: #0284C7;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.font-cjk-serif {
+  font-family: var(--font-serif-sc);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-blue-gradient {
+  background: linear-gradient(135deg, #1D4ED8 0%, #0284C7 100%);
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(29, 78, 216, 0.22);
+}
+
+.btn-blue-gradient:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1E40AF 0%, #0369A1 100%);
+}
+
+.surface-blue-wash {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F8FF 55%, #E7F0FF 100%);
+}
+
+.hero-blue-backdrop {
+  background:
+    radial-gradient(ellipse 75% 50% at 50% -8%, rgba(29, 78, 216, 0.11), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 88% 18%, rgba(2, 132, 199, 0.08), transparent 65%),
+    var(--color-canvas);
+}
+
+/* Crisp subtle scrollbars for split inspection panes */
+.workspace-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.workspace-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.workspace-scroll::-webkit-scrollbar-thumb {
+  background: #B8CBE3;
+  border-radius: 9999px;
+}
+
+.workspace-scroll::-webkit-scrollbar-thumb:hover {
+  background: #7FA0CC;
+}
+
+@keyframes splitoraFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splitoraFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes splitoraGradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.splitora-title {
+  background: linear-gradient(
+    98deg,
+    #1D4ED8 0%,
+    #2563EB 28%,
+    #DC2626 56%,
+    #EF4444 68%,
+    #EAB308 88%,
+    #F59E0B 100%
+  );
+  background-size: 118% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 16px rgba(29, 78, 216, 0.14));
+  animation: splitoraGradientShift 6s ease-in-out infinite;
+}
+
+.splitora-fade-up {
+  animation: splitoraFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.splitora-delay-1 {
+  animation-delay: 90ms;
+}
+
+.splitora-float {
+  animation: splitoraFloat 3.6s ease-in-out infinite;
+}
+
+.splitora-dropzone {
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 260ms ease,
+    transform 260ms ease;
+}
+
+.splitora-dropzone:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px rgba(29, 78, 216, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splitora-title,
+  .splitora-fade-up,
+  .splitora-float {
+    animation: none;
+  }
+  .splitora-dropzone {
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .splitora-dropzone:hover {
+    transform: none;
+  }
+}
+
